@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cofre de Moldes • Confecções Yasmim</title>
+  <style>
+    :root {
+      --primary: #0096c7;
+      --primary-dark: #03045e;
+      --primary-light: #e0f2fe;
+      --accent: #00b4d8;
+      --accent-dark: #0077b6;
+      --navy: #0b132b;
+      --bg: #eef6fa;
+      --card: #ffffff;
+      --text: #121824;
+      --muted: #5a6b82;
+      --border: #cfe3ee;
+      --success: #0284c7;
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+      --danger: #dc2626;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(11, 19, 43, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 64px;
+    }
+
+    /* Hero Header with Large Logo */
+    header {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(0, 180, 216, 0.35), transparent 45%),
+        linear-gradient(135deg, #070d1d 0%, #0b132b 42%, #0077b6 100%);
+      color: #fff;
+      padding: 34px 20px 30px;
+      box-shadow: 0 10px 28px rgba(7, 13, 29, 0.28);
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header-container {
+      max-width: 1024px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .brand-hero {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex: 1 1 520px;
+    }
+
+    .logo-container {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffffff, #e0f2fe);
+      padding: 6px;
+      flex-shrink: 0;
+      box-shadow:
+        0 0 0 4px rgba(0, 180, 216, 0.45),
+        0 14px 30px rgba(0, 0, 0, 0.42);
+    }
+
+    .logo-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .header-info h1 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      line-height: 1.15;
+    }
+
+    .header-info p {
+      font-size: 1rem;
+      color: #d9f2fc;
+      margin-top: 8px;
+      max-width: 560px;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(0, 180, 216, 0.22);
+      border: 1px solid rgba(125, 211, 252, 0.65);
+      color: #e0f2fe;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.2px;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-nav:hover {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: #ffffff;
+    }
+
+    .btn-nav-whatsapp {
+      background: rgba(22, 163, 74, 0.9);
+      border-color: rgba(134, 239, 172, 0.7);
+      color: #ffffff;
+    }
+
+    .btn-nav-whatsapp:hover {
+      background: var(--whatsapp-dark);
+      border-color: #ffffff;
+    }
+
+    .sub-banner {
+      background: #023e8a;
+      color: #e0f2fe;
+      text-align: center;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.1px;
+    }
+
+    .container {
+      max-width: 1024px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Screen Control */
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+      animation: fadeScreen 0.22s ease;
+    }
+
+    @keyframes fadeScreen {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Menu Screen */
+    .menu-hero-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 28px 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .menu-hero-card h2 {
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .menu-hero-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 600px;
+    }
+
+    .menu-summary-pill {
+      background: var(--primary-light);
+      color: #0077b6;
+      border: 1.5px solid #7dd3fc;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .menu-option {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+    }
+
+    .menu-option:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 26px rgba(0, 150, 199, 0.16);
+    }
+
+    .menu-option.primary-option {
+      background: linear-gradient(135deg, #0b132b 0%, #0077b6 100%);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .menu-option.primary-option p {
+      color: #d9f2fc;
+    }
+
+    .menu-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .menu-option h3 {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      margin-bottom: 6px;
+    }
+
+    .menu-option p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .top-screen-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 15px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stats-info {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #023e8a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .backup-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
+      background: #fcfdfe;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 150, 199, 0.15);
+    }
+
+    /* File Upload Area */
+    .file-upload-box {
+      border: 2px dashed #00b4d8;
+      background-color: #f0f9ff;
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      position: relative;
+    }
+
+    .file-upload-box:hover {
+      background-color: #e0f2fe;
+    }
+
+    .file-upload-box input[type="file"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .upload-label-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 500;
+      color: #0077b6;
+      font-size: 0.92rem;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border: none;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s, background-color 0.2s, border-color 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background-color: #0096c7;
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-dark);
+    }
+
+    .btn-light {
+      background-color: #ffffff;
+      color: var(--navy);
+    }
+
+    .btn-light:hover {
+      background-color: #e0f2fe;
+    }
+
+    .btn-outline {
+      background-color: #fff;
+      color: #0077b6;
+      border: 1.5px solid #00b4d8;
+    }
+
+    .btn-outline:hover {
+      background-color: #e0f2fe;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-danger {
+      background-color: #fef2f2;
+      color: var(--danger);
+      border: 1.5px solid #fca5a5;
+    }
+
+    .btn-danger:hover {
+      background-color: #fee2e2;
+    }
+
+    .btn-view {
+      background-color: #0284c7;
+      color: #fff;
+    }
+
+    .btn-view:hover {
+      background-color: #0369a1;
+    }
+
+    /* Filters & Search */
+    .filters-section {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .search-wrapper {
+      flex: 1;
+      min-width: 260px;
+      position: relative;
+    }
+
+    .search-wrapper input {
+      padding-left: 36px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .category-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      background: #eef5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 6px 13px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Moldes Grid */
+    .moldes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .molde-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .molde-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 150, 199, 0.14);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: #0077b6;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    .molde-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .molde-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .molde-notes {
+      font-size: 0.84rem;
+      color: #334155;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 8px;
+      border-left: 3px solid var(--primary);
+      word-break: break-word;
+    }
+
+    .molde-actions {
+      display: flex;
+      gap: 6px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .molde-actions .btn {
+      flex: 1;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1024px;
+      margin: 28px auto 0;
+      padding: 18px 16px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 13, 29, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 2000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 620px;
+      max-height: 85vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      padding: 26px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+    }
+
+    .modal-body p {
+      margin-bottom: 12px;
+      color: #334155;
+      font-size: 0.94rem;
+    }
+
+    .modal-body ul {
+      margin: 0 0 14px 20px;
+      color: #334155;
+      font-size: 0.93rem;
+    }
+
+    .modal-body li {
+      margin-bottom: 6px;
+    }
+
+    .channel-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .channel-card {
+      background: #f0f9ff;
+      border: 1.5px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .channel-card strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+      margin-bottom: 2px;
+    }
+
+    .channel-card span {
+      font-size: 0.85rem;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(15px);
+      transition: all 0.25s ease;
+      z-index: 3000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      header { padding: 26px 16px 22px; }
+      .brand-hero { flex-direction: column; text-align: center; }
+      .logo-container { width: 132px; height: 132px; }
+      .header-info h1 { font-size: 1.55rem; justify-content: center; }
+      .header-nav { width: 100%; justify-content: center; }
+      .stats-bar { flex-direction: column; align-items: stretch; }
+      .backup-actions { justify-content: stretch; }
+      .backup-actions .btn { flex: 1; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Brand Header -->
+  <header>
+    <div class="header-container">
+      <div class="brand-hero">
+        <div class="logo-container">
+          <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Confecções Yasmim">
+            <circle cx="50" cy="50" r="48" fill="#00b4d8" />
+            <circle cx="50" cy="50" r="44" fill="#000000" />
+            <circle cx="50" cy="50" r="41" fill="#ffffff" />
+            <path d="M 12 50 A 38 38 0 0 1 18 30" stroke="#0077b6" stroke-width="5" fill="none" />
+            <path d="M 12 50 A 38 38 0 0 0 18 70" stroke="#00b4d8" stroke-width="5" fill="none" />
+            <path d="M 88 50 A 38 38 0 0 0 82 30" stroke="#0077b6" stroke-width="5" fill="none" />
+            <path d="M 88 50 A 38 38 0 0 1 82 70" stroke="#00b4d8" stroke-width="5" fill="none" />
+            <text x="50" y="27" font-family="'Brush Script MT', cursive, sans-serif" font-size="14" font-weight="bold" fill="#000" text-anchor="middle">Confecções</text>
+            <text x="50" y="63" font-family="'Arial Black', Impact, sans-serif" font-size="38" font-weight="900" fill="#111" text-anchor="middle" letter-spacing="-2">CY</text>
+            <text x="50" y="80" font-family="'Brush Script MT', cursive, sans-serif" font-size="14" font-weight="bold" fill="#000" text-anchor="middle">Yasmim</text>
+          </svg>
+        </div>
+
+        <div class="header-info">
+          <h1>COFRE de Moldes • Confecções Yasmim <span class="verified-badge">✓ Canal Oficial</span></h1>
+          <p>Biblioteca digital exclusiva para inscritas e inscritos guardarem, organizarem e imprimirem seus moldes em PDF.</p>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Informações institucionais">
+        <button type="button" class="btn btn-nav" onclick="abrirModal('privacidade')">🔒 Política de Privacidade</button>
+        <button type="button" class="btn btn-nav" onclick="abrirModal('sobre')">🧵 Sobre Nós</button>
+        <a
+          href="https://chat.whatsapp.com/Dr3Rwu745uzCU8XbVBGllk?s=cl&p=a&iam=2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-nav btn-nav-whatsapp"
+        >
+          💬 Contato (WhatsApp)
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="sub-banner">
+    Guarde seus moldes em PDF com segurança no seu celular ou computador • Seu acervo exclusivo das aulas!
+  </div>
+
+  <div class="container">
+
+    <!-- TELA 1: MENU PRINCIPAL -->
+    <section id="telaMenu" class="screen active" aria-label="Menu principal">
+      <div class="menu-hero-card">
+        <div>
+          <h2>Bem-vindo ao Menu do Aplicativo</h2>
+          <p>Escolha uma opção abaixo para entrar no seu Cofre de Moldes, cadastrar um novo PDF, entrar no nosso grupo ou consultar as informações do canal.</p>
+        </div>
+        <div class="menu-summary-pill" id="menuStatsText">
+          📂 Carregando acervo...
+        </div>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-option primary-option">
+          <div>
+            <div class="menu-icon">📂</div>
+            <h3>Entrar no Cofre de Moldes</h3>
+            <p>Acesse seus PDFs salvos, pesquise por nome, filtre por categoria, abra para conferir ou faça backup.</p>
+          </div>
+          <button type="button" class="btn btn-light" onclick="irParaTela('cofre')">
+            Abrir Cofre de Moldes →
+          </button>
+        </div>
+
+        <div class="menu-option">
+          <div>
+            <div class="menu-icon">📝</div>
+            <h3>Cadastrar Novo Molde</h3>
+            <p>Vá direto para o formulário de envio para anexar um novo arquivo PDF e anotar tecido e grade.</p>
+          </div>
+          <button type="button" class="btn btn-accent" onclick="irParaTela('cofre', true)">
+            Cadastrar PDF →
+          </button>
+        </div>
+
+        <div class="menu-option">
+          <div>
+            <div class="menu-icon">🔒</div>
+            <h3>Política de Privacidade</h3>
+            <p>Veja como seus moldes ficam salvos localmente no seu dispositivo, sem envio automático para terceiros.</p>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="abrirModal('privacidade')">
+            Ver Política de Privacidade
+          </button>
+        </div>
+
+        <div class="menu-option">
+          <div>
+            <div class="menu-icon">🧵</div>
+            <h3>Sobre Nós</h3>
+            <p>Conheça o Canal Confecções Yasmim, acesse nossos dois canais no YouTube e aproveite melhor o aplicativo.</p>
+          </div>
+          <button type="button" class="btn btn-outline" onclick="abrirModal('sobre')">
+            Conhecer o Canal
+          </button>
+        </div>
+
+        <div class="menu-option">
+          <div>
+            <div class="menu-icon">💬</div>
+            <h3>Contato • Grupo WhatsApp</h3>
+            <p>Entre no nosso grupo oficial do WhatsApp para tirar dúvidas, acompanhar novidades e falar com a comunidade.</p>
+          </div>
+          <a
+            href="https://chat.whatsapp.com/Dr3Rwu745uzCU8XbVBGllk?s=cl&p=a&iam=2"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-whatsapp"
+          >
+            Entrar no Grupo do WhatsApp →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 2: COFRE DE MOLDES -->
+    <section id="telaCofre" class="screen" aria-label="Cofre de Moldes">
+      <div class="top-screen-bar">
+        <button type="button" class="btn btn-outline" onclick="irParaTela('menu')">
+          ← Voltar ao Menu
+        </button>
+      </div>
+
+      <!-- Status & Backup Bar -->
+      <div class="stats-bar">
+        <div class="stats-info" id="statsText">
+          <span>📂 Carregando moldes salvos...</span>
+        </div>
+        <div class="backup-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="btnExport">📥 Backup Exportar</button>
+          <label class="btn btn-outline btn-sm" for="importFile" style="margin:0; cursor:pointer;">📤 Restaurar Backup</label>
+          <input type="file" id="importFile" accept=".json" style="display:none;" />
+        </div>
+      </div>
+
+      <!-- Register Pattern Card -->
+      <div class="card" id="cardCadastro">
+        <div class="card-title">
+          <span>📝 Cadastrar Novo Molde</span>
+        </div>
+        <form id="moldeForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nomeMolde">Nome do Molde *</label>
+              <input type="text" id="nomeMolde" placeholder="Ex: Vestido Ciganinha, Blusa Regata..." required />
+            </div>
+
+            <div class="form-group">
+              <label for="categoriaMolde">Categoria *</label>
+              <select id="categoriaMolde" required>
+                <option value="Moda Feminina">Moda Feminina</option>
+                <option value="Fitness">Fitness</option>
+                <option value="Lingerie">Lingerie</option>
+                <option value="Moda Praia">Moda Praia</option>
+                <option value="Infantil">Infantil</option>
+                <option value="Pijamas">Pijamas</option>
+                <option value="Outros">Outros</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="arquivoPdf">Anexar Arquivo PDF (.pdf) *</label>
+              <div class="file-upload-box">
+                <input type="file" id="arquivoPdf" accept="application/pdf,.pdf" required />
+                <div class="upload-label-content" id="uploadLabel">
+                  <span>📄 Clique para escolher o arquivo PDF</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label for="notasMolde">Anotações e Detalhes (Tecidos, grade de tamanhos, etc.)</label>
+              <textarea id="notasMolde" placeholder="Ex: Tamanhos P ao GG, tecido viscose, 1.5m, aula no canal..."></textarea>
+            </div>
+          </div>
+          <div style="margin-top: 18px;">
+            <button type="submit" class="btn btn-accent" style="width: 100%; max-width: 260px;">
+              🧵 Salvar no Cofre de Moldes
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Pattern List Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>📂 Meus Moldes Guardados</span>
+        </div>
+
+        <div class="filters-section">
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Buscar por nome ou categoria..." />
+          </div>
+        </div>
+
+        <div class="category-pills" id="categoryPills">
+          <button type="button" class="pill active" data-cat="Todas">Todos</button>
+          <button type="button" class="pill" data-cat="Moda Feminina">Moda Feminina</button>
+          <button type="button" class="pill" data-cat="Fitness">Fitness</button>
+          <button type="button" class="pill" data-cat="Lingerie">Lingerie</button>
+          <button type="button" class="pill" data-cat="Moda Praia">Moda Praia</button>
+          <button type="button" class="pill" data-cat="Infantil">Infantil</button>
+          <button type="button" class="pill" data-cat="Pijamas">Pijamas</button>
+          <button type="button" class="pill" data-cat="Outros">Outros</button>
+        </div>
+
+        <div class="moldes-grid" id="moldesList">
+          <div class="empty-state">Nenhum molde guardado ainda. Adicione o seu primeiro molde acima!</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Cofre de Moldes • Canal Confecções Yasmim</span>
+      <div class="footer-links">
+        <button type="button" class="btn btn-outline btn-sm" onclick="irParaTela('menu')">Menu Inicial</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="abrirModal('privacidade')">Política de Privacidade</button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="abrirModal('sobre')">Sobre Nós</button>
+        <a
+          href="https://chat.whatsapp.com/Dr3Rwu745uzCU8XbVBGllk?s=cl&p=a&iam=2"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp btn-sm"
+        >
+          Contato (WhatsApp)
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modal Institucional -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle">Título</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="fecharModal()">✕ Fechar</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DB_NAME = 'ConfeccoesYasmimMoldesDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'moldes';
+    let db = null;
+    let allMoldes = [];
+    let currentCategoryFilter = 'Todas';
+
+    function irParaTela(tela, focarCadastro = false) {
+      const menu = document.getElementById('telaMenu');
+      const cofre = document.getElementById('telaCofre');
+
+      if (tela === 'cofre') {
+        menu.classList.remove('active');
+        cofre.classList.add('active');
+        if (focarCadastro) {
+          setTimeout(() => {
+            document.getElementById('cardCadastro').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('nomeMolde').focus();
+          }, 80);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } else {
+        cofre.classList.remove('active');
+        menu.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    const CONTEUDO_MODAIS = {
+      privacidade: {
+        titulo: '🔒 Política de Privacidade',
+        html: `
+          <p>O <strong>Cofre de Moldes • Confecções Yasmim</strong> foi desenvolvido para respeitar a privacidade de cada inscrita e inscrito.</p>
+          <ul>
+            <li><strong>Armazenamento local:</strong> Seus arquivos PDF, nomes de moldes e anotações ficam salvos no banco de dados do próprio navegador (IndexedDB) do seu celular ou computador.</li>
+            <li><strong>Sem envio automático para servidores externos:</strong> Não coletamos nem enviamos seus moldes pessoais para terceiros.</li>
+            <li><strong>Backup sob seu controle:</strong> Ao usar <em>Backup Exportar</em>, é gerado um arquivo <code>.json</code> apenas no seu dispositivo para você guardar ou restaurar onde quiser.</li>
+            <li><strong>Limpeza de dados:</strong> Se você limpar os dados do navegador ou trocar de aparelho, lembre-se de restaurar seu arquivo de backup.</li>
+          </ul>
+        `
+      },
+      sobre: {
+        titulo: '🧵 Sobre Nós — Confecções Yasmim',
+        html: `
+          <p>O <strong>Canal Confecções Yasmim</strong> compartilha aulas práticas, modelagem e dicas de costura para quem produz moda feminina, fitness, lingerie, moda praia, infantil e pijamas.</p>
+          <ul>
+            <li><strong>Objetivo do aplicativo:</strong> Dar aos inscritos um cofre rápido e organizado para guardar os moldes em PDF das aulas sem depender de links soltos.</li>
+            <li><strong>Uso no dia a dia:</strong> Pesquise por nome, filtre por categoria, abra o PDF para conferir ou baixe para impressão.</li>
+            <li><strong>Compatibilidade:</strong> Funciona em navegadores modernos no celular, tablet e computador.</li>
+          </ul>
+          <div class="channel-cards">
+            <div class="channel-card">
+              <div>
+                <strong>Canal 1: Lingerie, Moda Praia e Moda Fitness</strong>
+                <span>https://youtube.com/@confeccoesyasmim7698?si=2ISybZ4UpdmlRoCo</span>
+              </div>
+              <a
+                href="https://youtube.com/@confeccoesyasmim7698?si=2ISybZ4UpdmlRoCo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-view btn-sm"
+              >
+                ▶ Abrir Canal 1
+              </a>
+            </div>
+            <div class="channel-card">
+              <div>
+                <strong>Canal 2: Roupas em Geral</strong>
+                <span>https://youtube.com/@confeccoesyasmim?si=oo1Fd7u8h8GA95_6</span>
+              </div>
+              <a
+                href="https://youtube.com/@confeccoesyasmim?si=oo1Fd7u8h8GA95_6"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-view btn-sm"
+              >
+                ▶ Abrir Canal 2
+              </a>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function abrirModal(tipo) {
+      const dados = CONTEUDO_MODAIS[tipo];
+      if (!dados) return;
+      document.getElementById('modalTitle').textContent = dados.titulo;
+      document.getElementById('modalBody').innerHTML = dados.html;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function fecharModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') fecharModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') fecharModal();
+    });
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('IndexedDB indisponível'));
+          return;
+        }
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_NAME)) {
+            database.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+          }
+        };
+        request.onsuccess = (e) => {
+          db = e.target.result;
+          resolve(db);
+        };
+        request.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function formatSize(bytes) {
+      if (!bytes || bytes < 1024) return (bytes || 0) + ' B';
+      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / 1048576).toFixed(2) + ' MB';
+    }
+
+    function formatDate(isoStr) {
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return 'Hoje';
+      return d.toLocaleDateString('pt-BR');
+    }
+
+    async function loadMoldes() {
+      if (!db) return;
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const store = tx.objectStore(STORE_NAME);
+      const req = store.getAll();
+      req.onsuccess = () => {
+        allMoldes = (req.result || []).sort((a, b) => new Date(b.dataSalvo) - new Date(a.dataSalvo));
+        renderMoldes();
+      };
+      req.onerror = () => {
+        showToast('Erro ao carregar os moldes salvos.');
+      };
+    }
+
+    function renderMoldes() {
+      const list = document.getElementById('moldesList');
+      const search = document.getElementById('searchInput').value.toLowerCase().trim();
+
+      const filtered = allMoldes.filter(m => {
+        const matchCat = currentCategoryFilter === 'Todas' || m.categoria === currentCategoryFilter;
+        const matchText =
+          !search ||
+          (m.nome && m.nome.toLowerCase().includes(search)) ||
+          (m.categoria && m.categoria.toLowerCase().includes(search)) ||
+          (m.notas && m.notas.toLowerCase().includes(search)) ||
+          (m.fileName && m.fileName.toLowerCase().includes(search));
+        return matchCat && matchText;
+      });
+
+      const totalBytes = allMoldes.reduce((acc, m) => acc + (m.fileSize || 0), 0);
+      const resumo = `${allMoldes.length} molde${allMoldes.length === 1 ? '' : 's'} salvo${allMoldes.length === 1 ? '' : 's'} • ${formatSize(totalBytes)}`;
+      document.getElementById('statsText').innerHTML = `<span>📂 <strong>${resumo}</strong> armazenados</span>`;
+      document.getElementById('menuStatsText').textContent = `📂 ${resumo}`;
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-state">${
+          allMoldes.length === 0
+            ? 'Nenhum molde guardado ainda. Adicione o seu primeiro molde acima!'
+            : 'Nenhum molde encontrado para os filtros selecionados.'
+        }</div>`;
+        return;
+      }
+
+      list.innerHTML = '';
+      filtered.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'molde-card';
+        card.innerHTML = `
+          <div>
+            <span class="badge">${escapeHtml(m.categoria)}</span>
+            <div class="molde-title">${escapeHtml(m.nome)}</div>
+            <div class="molde-meta">
+              <span>📄 ${escapeHtml(m.fileName)}</span>
+              <span>⚖️ ${formatSize(m.fileSize)} • Guardado em ${formatDate(m.dataSalvo)}</span>
+            </div>
+            ${m.notas ? `<div class="molde-notes">${escapeHtml(m.notas)}</div>` : ''}
+          </div>
+          <div class="molde-actions">
+            <button type="button" class="btn btn-view btn-sm" onclick="abrirMolde(${m.id})">Abrir PDF</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="baixarMolde(${m.id})">Baixar</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="excluirMolde(${m.id})">Excluir</button>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text || '';
+      return div.innerHTML;
+    }
+
+    document.getElementById('arquivoPdf').addEventListener('change', (e) => {
+      const label = document.getElementById('uploadLabel');
+      if (e.target.files && e.target.files.length > 0) {
+        const f = e.target.files[0];
+        label.innerHTML = `<span style="color: #0284c7;">✅ Selecionado: <strong>${escapeHtml(f.name)}</strong></span>`;
+      } else {
+        label.innerHTML = `<span>📄 Clique para escolher o arquivo PDF</span>`;
+      }
+    });
+
+    document.getElementById('moldeForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!db) {
+        showToast('Banco de dados local ainda não está pronto.');
+        return;
+      }
+
+      const nome = document.getElementById('nomeMolde').value.trim();
+      const categoria = document.getElementById('categoriaMolde').value;
+      const notas = document.getElementById('notasMolde').value.trim();
+      const fileInput = document.getElementById('arquivoPdf');
+      const file = fileInput.files[0];
+
+      if (!file) {
+        showToast('Selecione um arquivo PDF.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const novoMolde = {
+          nome,
+          categoria,
+          notas,
+          fileName: file.name,
+          fileSize: file.size,
+          fileType: file.type || 'application/pdf',
+          dataSalvo: new Date().toISOString(),
+          fileData: reader.result
+        };
+
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).add(novoMolde);
+        tx.oncomplete = () => {
+          document.getElementById('moldeForm').reset();
+          document.getElementById('uploadLabel').innerHTML = `<span>📄 Clique para escolher o arquivo PDF</span>`;
+          loadMoldes();
+          showToast('Molde guardado no cofre com sucesso!');
+        };
+        tx.onerror = () => showToast('Erro ao guardar o molde.');
+      };
+      reader.onerror = () => showToast('Não foi possível ler o arquivo PDF.');
+      reader.readAsArrayBuffer(file);
+    });
+
+    function getMoldeById(id) {
+      return allMoldes.find(m => m.id === id);
+    }
+
+    window.abrirMolde = function(id) {
+      const m = getMoldeById(id);
+      if (!m || !m.fileData) {
+        showToast('Arquivo PDF não encontrado.');
+        return;
+      }
+      const blob = new Blob([m.fileData], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      window.open(url, '_blank', 'noopener,noreferrer');
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    };
+
+    window.baixarMolde = function(id) {
+      const m = getMoldeById(id);
+      if (!m || !m.fileData) {
+        showToast('Arquivo PDF não encontrado.');
+        return;
+      }
+      const blob = new Blob([m.fileData], { type: 'application/pdf' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = m.fileName && m.fileName.toLowerCase().endsWith('.pdf') ? m.fileName : `${m.nome}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Download do PDF iniciado.');
+    };
+
+    window.excluirMolde = function(id) {
+      const m = getMoldeById(id);
+      if (!m || !db) return;
+      if (!confirm(`Deseja realmente remover "${m.nome}" do cofre?`)) return;
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).delete(id);
+      tx.oncomplete = () => {
+        loadMoldes();
+        showToast('Molde removido.');
+      };
+      tx.onerror = () => showToast('Erro ao remover o molde.');
+    };
+
+    document.getElementById('searchInput').addEventListener('input', renderMoldes);
+
+    const pills = document.querySelectorAll('.pill');
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentCategoryFilter = pill.getAttribute('data-cat');
+        renderMoldes();
+      });
+    });
+
+    function arrayBufferToBase64(buffer) {
+      let binary = '';
+      const bytes = new Uint8Array(buffer);
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(binary);
+    }
+
+    function base64ToArrayBuffer(base64) {
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return bytes.buffer;
+    }
+
+    document.getElementById('btnExport').addEventListener('click', () => {
+      if (allMoldes.length === 0) {
+        showToast('Não há moldes para exportar.');
+        return;
+      }
+      const exportData = allMoldes.map(m => ({
+        nome: m.nome,
+        categoria: m.categoria,
+        notas: m.notas,
+        fileName: m.fileName,
+        fileSize: m.fileSize,
+        fileType: m.fileType,
+        dataSalvo: m.dataSalvo,
+        fileBase64: arrayBufferToBase64(m.fileData)
+      }));
+
+      const blob = new Blob([JSON.stringify(exportData)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-moldes-confeccoes-yasmim-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Backup exportado com sucesso!');
+    });
+
+    document.getElementById('importFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || !db) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const items = JSON.parse(reader.result);
+          if (!Array.isArray(items)) throw new Error('Formato inválido');
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          items.forEach(item => {
+            store.add({
+              nome: item.nome || 'Molde Restaurado',
+              categoria: item.categoria || 'Outros',
+              notas: item.notas || '',
+              fileName: item.fileName || 'molde.pdf',
+              fileSize: item.fileSize || 0,
+              fileType: item.fileType || 'application/pdf',
+              dataSalvo: item.dataSalvo || new Date().toISOString(),
+              fileData: base64ToArrayBuffer(item.fileBase64 || '')
+            });
+          });
+          tx.oncomplete = () => {
+            loadMoldes();
+            showToast(`${items.length} molde(s) restaurado(s) com sucesso!`);
+          };
+          tx.onerror = () => showToast('Erro ao restaurar o backup.');
+        } catch (err) {
+          showToast('Arquivo de backup inválido.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    openDB().then(loadMoldes).catch(() => {
+      document.getElementById('statsText').innerHTML =
+        `<span>⚠️ Armazenamento local indisponível neste modo de navegação.</span>`;
+      document.getElementById('menuStatsText').textContent = '⚠️ Armazenamento indisponível';
+      showToast('Seu dispositivo não possui suporte completo ao armazenamento.');
+    });
+  </script>
+</body>
+</html>
